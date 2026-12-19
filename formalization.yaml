@@ -1,0 +1,141 @@
+version: v0.4
+project:
+  name: 'Disproof of the Two-Dimensional Dixmier Conjecture (DC_2) in Lean 4.36.0'
+  description: >-
+    Clean-room Lean 4.36.0 stock-Mathlib and Google DeepMind FormalConjectures formalization
+    refuting Jacques Dixmier's 1968 conjecture in dimension 2 (DC_2: every K-algebra endomorphism
+    of the second Weyl algebra A_2(K) over a field K of characteristic zero is bijective).
+    Formalizes the minimal quadratic-momentum pure-Q counterexample endomorphism and single-variable
+    localized involution obstruction of Samuil Petkov (December 2026, Hexagon 2612.01605v1),
+    following Daniil Kiselev's December 2026 first disproof of DC_2 (Zenodo 10.5281/zenodo.24897505).
+    Reproduces WeylAlgebra.Rel, WeylAlgebra, WeylAlgebra.mkAlgHom, WeylAlgebra.of, and
+    Arxiv.math.0608009.DixmierConjectureFor verbatim from
+    FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean and
+    FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean, and proves
+    Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two (not DixmierConjectureFor K 2)
+    and dimension_two_non_surjective (existence of a K-algebra endomorphism of WeylAlgebra K (Fin 2)
+    omitting the first canonical position generator of K (Sum.inl 0)) universally over every
+    characteristic-zero field K. All 6 canonical Weyl commutator identities of the 2,032-term
+    cleared-integer witness, the localized Weyl relation of tau-tilde in WeylLoc K = A_2(K)[x^-1],
+    and all 24 projective tau-tilde-invariance slot identities are certified inside the Lean kernel
+    via structurally recursive Bivariate Kronecker Unicity (M = 2^1000, Dq = 46, rfl, zero
+    native_decide), paired with an explicit faithful representation of WeylLoc K on Z x N -> K
+    certifying X + X != 0.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.RA
+  - math.AG
+  msc2020:
+  - '16S32'
+  - '16W20'
+  - '14R10'
+  - '68V20'
+sources:
+- title: 'A Short Proof of the Failure of the Two-Dimensional Dixmier Conjecture'
+  authors:
+  - Samuil Petkov
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.01605v1
+  location: https://hexagonmath.org/2612.01605v1
+  license: CC-BY-4.0
+  note: >-
+    Formalizes Theorem 1.1 of Petkov (December 2026, Hexagon 2612.01605v1) in clean-room stock
+    Mathlib: constructs the pure-Q quadratic-momentum endomorphism phi of A_2(K) and the localized
+    K-algebra endomorphism tau-tilde of A_2(K)[x^-1] fixing im(phi) while sending x -> -x, proving
+    x notin im(phi) over every characteristic-zero field K.
+- title: 'FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean
+  license: Apache-2.0
+  note: >-
+    Matches WeylAlgebra (from FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean) and
+    Arxiv.«math.0608009».DixmierConjectureFor verbatim, and proves the negation of the dimension-two
+    variant (dixmier_conjecture.variants.dimension_two : ¬ DixmierConjectureFor K 2).
+- title: 'Counterexamples to the Two-Dimensional Dixmier Conjecture and the Three-Dimensional Jacobian Conjecture'
+  authors:
+  - Daniil Kiselev
+  type: paper
+  relationship: background
+  id: https://doi.org/10.5281/zenodo.24897505
+  location: https://doi.org/10.5281/zenodo.24897505
+  note: >-
+    First disproof of the two-dimensional Dixmier conjecture DC_2 (December 5-6, 2026), whose
+    minimal quadratic-momentum simplification over Q was subsequently isolated in Petkov (2026).
+- title: 'Sur les algèbres de Weyl'
+  authors:
+  - Jacques Dixmier
+  type: paper
+  relationship: background
+  id: https://doi.org/10.24033/bsmf.1667
+  location: http://www.numdam.org/item/BSMF_1968__96__209_0/
+  note: >-
+    Original 1968 paper (Bull. Soc. Math. France 96 (1968), 209-242, Problem 1) posing the Dixmier
+    conjecture for the n-th Weyl algebra A_n(K) in characteristic zero.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean
+  relationship: extends
+  note: >-
+    Adopts the exact statement framework of FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean
+    and FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean (ported cleanly to Lean 4.36.0 stock
+    Mathlib) and supplies a complete formal disproof of the dimension-two conjecture DC_2.
+status:
+  scope: >-
+    Complete unconditional proof of Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two
+    and Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two_non_surjective over every
+    [Field K] [CharZero K] (0 sorrys, 0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    framework: Google Antigravity
+    tool_setup: >-
+      Clean-room Lean 4.36.0 stock-Mathlib formalization combining RingQuot universal algebra
+      lifting, a faithful Z x N -> K operator representation of A_2(K)[x^-1], and structurally
+      recursive Bivariate Kronecker Unicity (rfl, 0 native_decide), verified across six independent
+      proof kernels (leanchecker, leanchecker --paranoid, lean4lean, nanoda_bin, con-leche, con-ron).
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim definition alignment with FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean
+    and FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean, omission of definition_names
+    in comparator.json, non-vacuity of WeylLoc K (X + X != 0 via faithful representation on
+    Z x N -> K), pure-kernel rfl reduction (zero Lean.ofReduceBool), and full attribution to
+    Daniil Kiselev (2026) and Samuil Petkov (2026).
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: 'Arxiv.«math.0608009»'
+  statements:
+  - source: 'FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean & Petkov (2026), Hexagon 2612.01605v1, Theorem 1.1'
+    lean: 'Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two'
+    module: Solution
+    status: proved
+    note: 'Refutation of DC_2(K) (¬ DixmierConjectureFor K 2) over every field K of characteristic zero.'
+  - source: 'Petkov (2026), Hexagon 2612.01605v1, Theorem 1.1 (non-surjective endomorphism omitting x)'
+    lean: 'Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two_non_surjective'
+    module: Solution
+    status: proved
+    note: 'Existence of φ : WeylAlgebra K (Fin 2) →ₐ[K] WeylAlgebra K (Fin 2) with WeylAlgebra.of K (Sum.inl 0) ∉ Set.range φ.'
+acknowledgements: >-
+  Mathematical disproof of DC_2 due to Daniil Kiselev (December 2026) and minimal pure-Q
+  quadratic-momentum proof and ancillary rational coefficient table due to Samuil Petkov
+  (December 2026, Hexagon 2612.01605v1, CC-BY-4.0). WeylAlgebra and DixmierConjectureFor
+  definitions adapted from Google DeepMind's formal-conjectures repository (Apache-2.0).

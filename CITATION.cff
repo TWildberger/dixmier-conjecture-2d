@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Lean 4.36.0 Disproof of the Two-Dimensional Dixmier Conjecture (DC_2)"
+message: "If you use this formalization, please cite Daniil Kiselev's 2026 first disproof of DC_2, Samuil Petkov's 2026 minimal pure-Q quadratic-momentum proof, and this Lean 4.36.0 Mathlib/FormalConjectures repository."
+type: software
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+license: Apache-2.0
+repository-code: "https://github.com/TWildberger/dixmier-conjecture-2d"
+references:
+  - type: article
+    title: "A Short Proof of the Failure of the Two-Dimensional Dixmier Conjecture"
+    authors:
+      - given-names: Samuil
+        family-names: Petkov
+    year: 2026
+    url: "https://hexagonmath.org/2612.01605v1"
+  - type: article
+    title: "Counterexamples to the Two-Dimensional Dixmier Conjecture and the Three-Dimensional Jacobian Conjecture"
+    authors:
+      - given-names: Daniil
+        family-names: Kiselev
+    year: 2026
+    doi: "10.5281/zenodo.24897505"
+    url: "https://doi.org/10.5281/zenodo.24897505"
+  - type: article
+    title: "Sur les algèbres de Weyl"
+    authors:
+      - given-names: Jacques
+        family-names: Dixmier
+    year: 1968
+    journal: "Bulletin de la Société Mathématique de France"
+    volume: 96
+    start: 209
+    end: 242
+    doi: "10.24033/bsmf.1667"

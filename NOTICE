@@ -1,0 +1,24 @@
+NOTICE — Disproof of the Two-Dimensional Dixmier Conjecture (DC_2) in Lean 4.36.0
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Attribution of Mathematical Sources and Upstream Definitions:
+
+1. Mathematical Disproof and Rational Coefficient Data (`Dixmier2D/WitnessData.lean`):
+   - First disproof of DC_2: Daniil Kiselev (December 2026), "Counterexamples to the
+     Two-Dimensional Dixmier Conjecture and the Three-Dimensional Jacobian Conjecture",
+     Zenodo https://doi.org/10.5281/zenodo.24897505.
+   - Minimal quadratic-momentum pure-Q proof and ancillary rational coefficient table
+     (`dc2_counterexample_pure_Q.json`): Samuil Petkov (December 2026), "A Short Proof of the
+     Failure of the Two-Dimensional Dixmier Conjecture", Hexagon 2612.01605v1
+     (https://hexagonmath.org/2612.01605v1, CC-BY-4.0).
+
+2. `WeylAlgebra` and `DixmierConjectureFor` Challenge Definitions (`Challenge.lean`, `Solution.lean`):
+   - Reproduced verbatim from `FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean` and
+     `FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean`, Copyright 2026 The Formal
+     Conjectures Authors (https://github.com/google-deepmind/formal-conjectures), licensed under
+     Apache-2.0.
+
+3. Clean-Room Lean 4.36.0 Formalization, Bivariate Kronecker Unicity Engine, Localized Weyl
+   Algebra Representation, and Multi-Kernel Audit (`Dixmier2D/*.lean`, `Solution.lean`, `Audit.lean`):
+   - Copyright 2026 Tyler Wildberger, licensed under Apache-2.0.
