@@ -21,7 +21,7 @@ import Dixmier2D.Disproof
 # Two-Dimensional Dixmier Conjecture Disproof — Solution (`Solution.lean`)
 
 The public definitions (`WeylAlgebra.Rel`, `WeylAlgebra`, `WeylAlgebra.mkAlgHom`, `WeylAlgebra.of`,
-`Arxiv.«math.0608009».DixmierConjectureFor`) and theorem statements below match `Challenge.lean`
+`DixmierConjecture.DixmierConjectureFor`) and theorem statements below match `Challenge.lean`
 and Google DeepMind's `FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean` and
 `FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean` verbatim, and are discharged
 unconditionally over every field `K` of characteristic zero via `Dixmier2D.Disproof` (formalizing
@@ -88,7 +88,7 @@ noncomputable def of (v : σ ⊕ σ) : WeylAlgebra R σ :=
 
 end WeylAlgebra
 
-namespace Arxiv.«math.0608009»
+namespace DixmierConjecture
 
 variable {K : Type*} [Field K] [CharZero K]
 
@@ -332,4 +332,4 @@ theorem dixmier_conjecture.variants.dimension_two_non_surjective :
       WeylAlgebra.of K (Sum.inl 0) ∉ Set.range φ :=
   ⟨counterexampleEndo K, counterexampleEndo_omits_inl0 K⟩
 
-end Arxiv.«math.0608009»
+end DixmierConjecture

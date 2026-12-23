@@ -9,10 +9,11 @@ project:
     localized involution obstruction of Samuil Petkov (December 2026, Hexagon 2612.01605v1),
     following Daniil Kiselev's December 2026 first disproof of DC_2 (Zenodo 10.5281/zenodo.24897505).
     Reproduces WeylAlgebra.Rel, WeylAlgebra, WeylAlgebra.mkAlgHom, WeylAlgebra.of, and
-    Arxiv.math.0608009.DixmierConjectureFor verbatim from
+    DixmierConjecture.DixmierConjectureFor verbatim in mathematical content from
     FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean and
-    FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean, and proves
-    Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two (not DixmierConjectureFor K 2)
+    FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean (using unescaped namespace
+    DixmierConjecture for Palomar leanexport target-name compatibility), and proves
+    DixmierConjecture.dixmier_conjecture.variants.dimension_two (not DixmierConjectureFor K 2)
     and dimension_two_non_surjective (existence of a K-algebra endomorphism of WeylAlgebra K (Fin 2)
     omitting the first canonical position generator of K (Sum.inl 0)) universally over every
     characteristic-zero field K. All 6 canonical Weyl commutator identities of the 2,032-term
@@ -59,7 +60,7 @@ sources:
   license: Apache-2.0
   note: >-
     Matches WeylAlgebra (from FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean) and
-    Arxiv.«math.0608009».DixmierConjectureFor verbatim, and proves the negation of the dimension-two
+    DixmierConjecture.DixmierConjectureFor (unescaped from Arxiv.«math.0608009» for leanexport), and proves the negation of the dimension-two
     variant (dixmier_conjecture.variants.dimension_two : ¬ DixmierConjectureFor K 2).
 - title: 'Counterexamples to the Two-Dimensional Dixmier Conjecture and the Three-Dimensional Jacobian Conjecture'
   authors:
@@ -90,8 +91,8 @@ related_formalizations:
     Mathlib) and supplies a complete formal disproof of the dimension-two conjecture DC_2.
 status:
   scope: >-
-    Complete unconditional proof of Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two
-    and Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two_non_surjective over every
+    Complete unconditional proof of DixmierConjecture.dixmier_conjecture.variants.dimension_two
+    and DixmierConjecture.dixmier_conjecture.variants.dimension_two_non_surjective over every
     [Field K] [CharZero K] (0 sorrys, 0 custom axioms, 0 native_decide).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -122,15 +123,15 @@ review:
   reviewers:
   - Tyler Wildberger
 alignment:
-  namespace: 'Arxiv.«math.0608009»'
+  namespace: 'DixmierConjecture'
   statements:
   - source: 'FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean & Petkov (2026), Hexagon 2612.01605v1, Theorem 1.1'
-    lean: 'Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two'
+    lean: 'DixmierConjecture.dixmier_conjecture.variants.dimension_two'
     module: Solution
     status: proved
     note: 'Refutation of DC_2(K) (¬ DixmierConjectureFor K 2) over every field K of characteristic zero.'
   - source: 'Petkov (2026), Hexagon 2612.01605v1, Theorem 1.1 (non-surjective endomorphism omitting x)'
-    lean: 'Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two_non_surjective'
+    lean: 'DixmierConjecture.dixmier_conjecture.variants.dimension_two_non_surjective'
     module: Solution
     status: proved
     note: 'Existence of φ : WeylAlgebra K (Fin 2) →ₐ[K] WeylAlgebra K (Fin 2) with WeylAlgebra.of K (Sum.inl 0) ∉ Set.range φ.'

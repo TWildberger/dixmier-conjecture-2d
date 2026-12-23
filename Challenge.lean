@@ -23,7 +23,8 @@ Unconditional stock-Mathlib challenge matching Google DeepMind's
 `FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean` and
 `FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean` verbatim for `WeylAlgebra.Rel`,
 `WeylAlgebra`, `WeylAlgebra.mkAlgHom`, `WeylAlgebra.of`, and
-`Arxiv.«math.0608009».DixmierConjectureFor`, discharging the disproof of the two-dimensional
+`DixmierConjecture.DixmierConjectureFor` (unescaped namespace matching
+`FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean` for Palomar `leanexport` compatibility), discharging the disproof of the two-dimensional
 Dixmier conjecture $DC_2(K)$ over every field $K$ of characteristic zero (first proved by
 Daniil Kiselev, Dec 2026, and via a minimal quadratic-momentum pure-$\mathbb{Q}$ endomorphism
 and localized order-$2$ involution by Samuil Petkov, Dec 2026, Hexagon `2612.01605v1`).
@@ -90,7 +91,7 @@ noncomputable def of (v : σ ⊕ σ) : WeylAlgebra R σ :=
 
 end WeylAlgebra
 
-namespace Arxiv.«math.0608009»
+namespace DixmierConjecture
 
 variable {K : Type*} [Field K] [CharZero K]
 
@@ -114,4 +115,4 @@ theorem dixmier_conjecture.variants.dimension_two_non_surjective :
       WeylAlgebra.of K (Sum.inl 0) ∉ Set.range φ := by
   sorry
 
-end Arxiv.«math.0608009»
+end DixmierConjecture

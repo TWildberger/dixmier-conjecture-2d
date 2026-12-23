@@ -16,7 +16,7 @@ Verifies at elaboration time that:
    `native_decide`, and zero custom axioms).
 2. `Challenge.lean` and `Solution.lean` share identical public definition blocks for
    `WeylAlgebra.Rel`, `WeylAlgebra`, `WeylAlgebra.mkAlgHom`, `WeylAlgebra.of`, and
-   `Arxiv.«math.0608009».DixmierConjectureFor`.
+   `DixmierConjecture.DixmierConjectureFor`.
 -/
 
 @[expose] public section
@@ -25,8 +25,8 @@ open Lean Elab Command
 
 run_cmd do
   let targets : List Name := [
-    ``Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two,
-    ``Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two_non_surjective
+    ``DixmierConjecture.dixmier_conjecture.variants.dimension_two,
+    ``DixmierConjecture.dixmier_conjecture.variants.dimension_two_non_surjective
   ]
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   for thm in targets do
@@ -51,5 +51,5 @@ run_cmd do
     | [] => throwError "Definition marker missing in Challenge.lean"
   | _, _ => throwError "Missing `namespace WeylAlgebra` block"
 
-#check @Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two
-#check @Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two_non_surjective
+#check @DixmierConjecture.dixmier_conjecture.variants.dimension_two
+#check @DixmierConjecture.dixmier_conjecture.variants.dimension_two_non_surjective

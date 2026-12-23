@@ -2,8 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two",
-    "Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_two_non_surjective"
+    "DixmierConjecture.dixmier_conjecture.variants.dimension_two",
+    "DixmierConjecture.dixmier_conjecture.variants.dimension_two_non_surjective"
   ],
   "permitted_axioms": [
     "propext",

@@ -3,7 +3,7 @@
 Clean-room Lean `v4.36.0` stock-Mathlib formalization refuting Jacques Dixmier's 1968 conjecture in dimension $2$ ($DC_2$), matching Google DeepMind's [`FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean) and [`FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean) verbatim and proving:
 
 ```lean
-namespace Arxiv.«math.0608009»
+namespace DixmierConjecture
 
 variable {K : Type*} [Field K] [CharZero K]
 
@@ -17,7 +17,7 @@ theorem dixmier_conjecture.variants.dimension_two_non_surjective :
     ∃ φ : WeylAlgebra K (Fin 2) →ₐ[K] WeylAlgebra K (Fin 2),
       WeylAlgebra.of K (Sum.inl 0) ∉ Set.range φ
 
-end Arxiv.«math.0608009»
+end DixmierConjecture
 ```
 
 over **every** field $K$ of characteristic zero (`ℚ`, `ℝ`, `ℂ`, or arbitrary `[Field K] [CharZero K]`), with **zero `sorry`**, **zero custom axioms** (`[propext, Classical.choice, Quot.sound]` only), and **zero `native_decide`** (`Lean.ofReduceBool` absent).
@@ -28,7 +28,7 @@ over **every** field $K$ of characteristic zero (`ℚ`, `ℝ`, `ℂ`, or arbitra
 
 - **Daniil Kiselev (December 2026):** *Counterexamples to the Two-Dimensional Dixmier Conjecture and the Three-Dimensional Jacobian Conjecture*, Zenodo [`10.5281/zenodo.24897505`](https://doi.org/10.5281/zenodo.24897505) — first disproof of $DC_2$.
 - **Samuil Petkov (December 2026):** *A Short Proof of the Failure of the Two-Dimensional Dixmier Conjecture*, Hexagon [`2612.01605v1`](https://hexagonmath.org/2612.01605v1) (CC-BY-4.0) — minimal quadratic-momentum pure-$\mathbb{Q}$ endomorphism $\varphi : A_2(K) \to A_2(K)$ and single-variable localized order-$2$ involution $\tilde{\tau} : A_2(K)[x^{-1}] \to A_2(K)[x^{-1}]$ fixing $\operatorname{im}(\varphi)$ while sending $x \mapsto -x$.
-- **The Formal Conjectures Authors (2026):** [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (Apache-2.0) — `RingQuot` presentation of `WeylAlgebra` and `Arxiv.«math.0608009».DixmierConjectureFor`.
+- **The Formal Conjectures Authors (2026):** [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (Apache-2.0) — `RingQuot` presentation of `WeylAlgebra` and `DixmierConjectureFor` (unescaped namespace `DixmierConjecture` from `Arxiv.«math.0608009»` for Palomar `leanexport` target-name compatibility).
 
 ---
 
